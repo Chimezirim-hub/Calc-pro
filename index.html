@@ -9,96 +9,95 @@
 * { box-sizing: border-box; }
 body {
   margin: 0;
-  padding: 25px 16px;
+  padding: 24px 16px;
   font-family: Arial, sans-serif;
   background: #0b1120;
   color: #f8fafc;
 }
 main { max-width: 950px; margin: auto; }
 header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
-  margin-bottom: 28px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+  margin-bottom:25px;
 }
-h1 { margin: 0; font-size: 27px; }
-.muted { color: #94a3b8; font-size: 13px; }
-button, .download {
-  display: inline-block;
-  padding: 12px 18px;
-  border: 0;
-  border-radius: 9px;
-  background: #16a34a;
-  color: white;
-  font-weight: bold;
-  text-decoration: none;
-  cursor: pointer;
-}
-button:disabled { opacity: .5; }
+h1 { font-size:26px; margin:0; }
+.muted { color:#94a3b8; font-size:13px; }
 .stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
-  gap: 16px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:14px;
 }
 .card {
-  background: #1e293b;
-  border: 1px solid #334155;
-  padding: 23px;
-  border-radius: 15px;
-  margin-bottom: 18px;
+  background:#1e293b;
+  border:1px solid #334155;
+  border-radius:15px;
+  padding:22px;
+  margin-bottom:17px;
 }
 .card h3 {
-  margin: 0 0 15px;
-  font-size: 14px;
-  color: #94a3b8;
+  margin:0 0 12px;
+  color:#94a3b8;
+  font-size:13px;
 }
 .number {
-  font-size: 38px;
-  font-weight: bold;
-  color: #4ade80;
-  margin: 10px 0;
+  font-size:36px;
+  font-weight:bold;
+  color:#4ade80;
+  margin:10px 0;
 }
-section { margin-top: 24px; }
-.bar-row { margin: 20px 0; }
-.bar-info {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 8px;
-  font-size: 14px;
+button,.download {
+  display:inline-block;
+  padding:12px 17px;
+  border:0;
+  border-radius:9px;
+  background:#16a34a;
+  color:white;
+  font-weight:bold;
+  text-decoration:none;
+  cursor:pointer;
+}
+button:disabled { opacity:.5; }
+.chart-row { margin:18px 0; }
+.chart-label {
+  display:flex;
+  justify-content:space-between;
+  font-size:13px;
+  margin-bottom:7px;
 }
 .track {
-  height: 12px;
-  background: #334155;
-  border-radius: 20px;
-  overflow: hidden;
+  height:12px;
+  background:#334155;
+  border-radius:20px;
+  overflow:hidden;
 }
 .bar {
-  height: 100%;
-  background: linear-gradient(90deg,#16a34a,#4ade80);
-  border-radius: 20px;
+  height:100%;
+  background:#4ade80;
+  border-radius:20px;
 }
 .asset {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  border-bottom: 1px solid #334155;
-  padding: 14px 0;
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  padding:13px 0;
+  border-bottom:1px solid #334155;
+  flex-wrap:wrap;
 }
-.status { margin-top: 12px; color: #4ade80; font-size: 13px; }
+.status { color:#4ade80; font-size:13px; }
 footer {
-  text-align: center;
-  margin: 35px 0;
-  color: #64748b;
-  font-size: 12px;
+  text-align:center;
+  color:#64748b;
+  font-size:12px;
+  margin:30px 0;
 }
 </style>
 </head>
 <body>
 <main>
+
 <header>
   <div>
     <h1>🧮 Calc Pro Analytics</h1>
@@ -111,77 +110,169 @@ footer {
   <div class="card">
     <h3>📥 TOTAL DOWNLOADS</h3>
     <div class="number" id="total">--</div>
-    <div class="muted">All release assets</div>
+    <div class="muted">GitHub release downloads</div>
   </div>
 
   <div class="card">
-    <h3>📦 TOTAL RELEASES</h3>
+    <h3>📅 LAST 7 DAYS</h3>
+    <div class="number" id="weekly">--</div>
+    <div class="muted">Estimated from daily snapshots</div>
+  </div>
+
+  <div class="card">
+    <h3>🗓️ LAST 30 DAYS</h3>
+    <div class="number" id="monthly">--</div>
+    <div class="muted">Estimated from daily snapshots</div>
+  </div>
+
+  <div class="card">
+    <h3>📦 RELEASES</h3>
     <div class="number" id="releases">--</div>
     <div class="muted">Published versions</div>
-  </div>
-
-  <div class="card">
-    <h3>📱 LATEST VERSION</h3>
-    <div class="number" id="version">--</div>
-    <div class="muted">Most recent release</div>
   </div>
 </div>
 
 <section class="card">
-  <h3>📊 DOWNLOADS BY RELEASE</h3>
-  <div id="chart" class="muted">Loading chart...</div>
+  <h3>📊 DAILY DOWNLOAD HISTORY</h3>
+  <p class="muted">Daily increases based on recorded snapshots.</p>
+  <div id="chart" class="muted">Loading history...</div>
 </section>
 
 <section class="card">
-  <h3>📱 YOUR APP</h3>
-  <h2>Calc Pro</h2>
+  <h3>📱 CALC PRO</h3>
   <p class="muted">Your Android calculator app.</p>
-  <a id="download" class="download"
-     href="https://github.com/Chimezirim-hub/Calc-pro/releases/download/v1.0.0/calcpro.apk">
+  <a class="download"
+     href="https://github.com/Chimezirim-hub/Calc-pro/releases/latest">
      ⬇ Download Calc Pro
   </a>
 </section>
 
 <section class="card">
-  <h3>📁 RELEASE ASSETS</h3>
-  <div id="assets" class="muted">Loading assets...</div>
+  <h3>📁 APK FILES</h3>
+  <div id="assets" class="muted">Loading APK files...</div>
 </section>
 
-<p class="status" id="status">Connecting to GitHub...</p>
+<p class="status" id="status">Connecting...</p>
 <p class="muted" id="updated"></p>
 
 <footer>
-  Calc Pro Analytics · Powered by GitHub API<br>
-  Automatically refreshes every 5 minutes
+  Calc Pro Analytics · Powered by GitHub<br>
+  Statistics refresh every 5 minutes
 </footer>
+
 </main>
 
 <script>
 const API =
 "https://api.github.com/repos/Chimezirim-hub/Calc-pro/releases?per_page=100";
 
+const CSV =
+"https://raw.githubusercontent.com/Chimezirim-hub/Calc-pro/main/stats/downloads.csv";
+
+function parseCSV(text) {
+  return text.trim().split(/\r?\n/).slice(1)
+    .map(line => {
+      const parts = line.split(",");
+      return {
+        date: parts[0],
+        total: Number(parts[1])
+      };
+    })
+    .filter(row => row.date && Number.isFinite(row.total))
+    .sort((a,b) => a.date.localeCompare(b.date));
+}
+
+function dateString(date) {
+  return date.toISOString().slice(0,10);
+}
+
+function periodChange(rows, days) {
+  if (rows.length < 2) return "--";
+
+  const latest = rows[rows.length - 1];
+  const cutoff = new Date(latest.date + "T00:00:00Z");
+  cutoff.setUTCDate(cutoff.getUTCDate() - days);
+  const cutoffString = dateString(cutoff);
+
+  const baseline = [...rows].reverse().find(
+    row => row.date <= cutoffString
+  );
+
+  if (!baseline) return "Collecting";
+  return Math.max(0, latest.total - baseline.total).toLocaleString();
+}
+
+function drawChart(rows) {
+  const chart = document.getElementById("chart");
+  chart.innerHTML = "";
+
+  if (rows.length < 2) {
+    chart.textContent =
+      "More daily snapshots are needed to show a download history chart.";
+    return;
+  }
+
+  const recent = rows.slice(-14);
+  const changes = recent.map((row,index) => ({
+    date: row.date,
+    value: index === 0
+      ? null
+      : Math.max(0,row.total - recent[index-1].total)
+  }));
+
+  const valid = changes.filter(x => x.value !== null);
+  const max = Math.max(1,...valid.map(x => x.value));
+
+  valid.forEach(item => {
+    const wrapper = document.createElement("div");
+    wrapper.className = "chart-row";
+
+    const label = document.createElement("div");
+    label.className = "chart-label";
+
+    const date = document.createElement("span");
+    date.textContent = item.date;
+
+    const value = document.createElement("strong");
+    value.textContent = item.value + " downloads";
+
+    label.append(date,value);
+
+    const track = document.createElement("div");
+    track.className = "track";
+
+    const bar = document.createElement("div");
+    bar.className = "bar";
+    bar.style.width = (item.value / max * 100) + "%";
+
+    track.appendChild(bar);
+    wrapper.append(label,track);
+    chart.appendChild(wrapper);
+  });
+}
+
 async function loadStats() {
-  const btn = document.getElementById("refresh");
+  const button = document.getElementById("refresh");
   const status = document.getElementById("status");
 
-  btn.disabled = true;
+  button.disabled = true;
   status.textContent = "Updating statistics...";
 
   try {
-    const response = await fetch(API, {
-      headers: { Accept: "application/vnd.github+json" }
-    });
+    const [releaseResponse,csvResponse] = await Promise.all([
+      fetch(API,{cache:"no-store"}),
+      fetch(CSV + "?t=" + Date.now(),{cache:"no-store"})
+    ]);
 
-    if (!response.ok) {
-      throw new Error("GitHub API unavailable (" + response.status + ")");
-    }
+    if (!releaseResponse.ok)
+      throw new Error("Could not load GitHub releases.");
 
-    const releases = await response.json();
+    const releases = await releaseResponse.json();
 
-    const total = releases.reduce((sum, release) =>
+    const total = releases.reduce((sum,release) =>
       sum + release.assets.reduce(
-        (n, asset) => n + asset.download_count, 0
-      ), 0
+        (n,asset) => n + asset.download_count,0
+      ),0
     );
 
     document.getElementById("total").textContent =
@@ -190,111 +281,63 @@ async function loadStats() {
     document.getElementById("releases").textContent =
       releases.length;
 
-    document.getElementById("version").textContent =
-      releases.length ? releases[0].tag_name : "None";
+    if (!csvResponse.ok)
+      throw new Error("Download history CSV could not be loaded.");
 
-    // Download chart by release
-    const chart = document.getElementById("chart");
-    chart.innerHTML = "";
+    const rows = parseCSV(await csvResponse.text());
 
-    if (!releases.length) {
-      chart.textContent = "No published releases found.";
-    } else {
-      const sorted = [...releases].sort((a,b) =>
-        b.assets.reduce((s,x)=>s+x.download_count,0) -
-        a.assets.reduce((s,x)=>s+x.download_count,0)
-      ).slice(0, 8);
+    document.getElementById("weekly").textContent =
+      periodChange(rows,7);
 
-      sorted.forEach(release => {
-        const downloads = release.assets.reduce(
-          (s,x)=>s+x.download_count,0
-        );
+    document.getElementById("monthly").textContent =
+      periodChange(rows,30);
 
-        const percentage = total
-          ? (downloads / total) * 100 : 0;
+    drawChart(rows);
 
-        const row = document.createElement("div");
-        row.className = "bar-row";
-
-        const info = document.createElement("div");
-        info.className = "bar-info";
-
-        const label = document.createElement("span");
-        label.textContent = release.tag_name;
-
-        const value = document.createElement("strong");
-        value.textContent = downloads.toLocaleString();
-
-        info.append(label,value);
-
-        const track = document.createElement("div");
-        track.className = "track";
-
-        const bar = document.createElement("div");
-        bar.className = "bar";
-        bar.style.width = percentage + "%";
-
-        track.appendChild(bar);
-        row.append(info,track);
-        chart.appendChild(row);
-      });
-    }
-
-    // Show APK assets
-    const assetBox = document.getElementById("assets");
-    assetBox.innerHTML = "";
-
-    let latestApk = null;
+    const assets = document.getElementById("assets");
+    assets.innerHTML = "";
 
     releases.forEach(release => {
-      release.assets.forEach(asset => {
-        if (asset.name.toLowerCase().endsWith(".apk")) {
-          const row = document.createElement("div");
-          row.className = "asset";
+      release.assets.filter(asset =>
+        asset.name.toLowerCase().endsWith(".apk")
+      ).forEach(asset => {
+        const row = document.createElement("div");
+        row.className = "asset";
 
-          const info = document.createElement("span");
-          info.textContent = asset.name + " · " +
-            asset.download_count + " downloads";
+        const info = document.createElement("span");
+        info.textContent = asset.name + " · " +
+          asset.download_count + " downloads";
 
-          const link = document.createElement("a");
-          link.href = asset.browser_download_url;
-          link.textContent = "Download";
-          link.style.color = "#4ade80";
-          link.target = "_blank";
-          link.rel = "noopener";
+        const link = document.createElement("a");
+        link.href = asset.browser_download_url;
+        link.textContent = "Download";
+        link.style.color = "#4ade80";
+        link.target = "_blank";
+        link.rel = "noopener";
 
-          row.append(info,link);
-          assetBox.appendChild(row);
-
-          if (release === releases[0] && !latestApk) {
-            latestApk = asset;
-          }
-        }
+        row.append(info,link);
+        assets.appendChild(row);
       });
     });
 
-    if (!assetBox.children.length) {
-      assetBox.textContent = "No APK files found.";
-    }
-
-    if (latestApk) {
-      document.getElementById("download").href =
-        latestApk.browser_download_url;
-    }
+    if (!assets.children.length)
+      assets.textContent = "No APK files found.";
 
     status.textContent = "✓ Statistics updated successfully!";
-    document.getElementById("updated").textContent =
-      "Last updated: " + new Date().toLocaleString();
 
-  } catch (error) {
-    status.textContent = "Unable to update: " + error.message;
+    document.getElementById("updated").textContent =
+      "Last updated: " + new Date().toLocaleString() +
+      " · History records: " + rows.length;
+
+  } catch(error) {
+    status.textContent = "Update issue: " + error.message;
   } finally {
-    btn.disabled = false;
+    button.disabled = false;
   }
 }
 
 loadStats();
-setInterval(loadStats, 5 * 60 * 1000);
+setInterval(loadStats,300000);
 </script>
 </body>
 </html>
