@@ -1,0 +1,86 @@
+
+name: Calc Pro Daily Download Tracking
+
+on:
+  schedule:
+    - cron: "7 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  save-download-count:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get repository files
+        uses: actions/checkout@v4
+
+      - name: Record download statistics
+        run: |
+          python - <<'PY'
+          import urllib.request
+          import json
+          import csv
+          import os
+          from datetime import datetime, timezone
+
+          url = "https://api.github.com/repos/Chimezirim-hub/Calc-pro/releases?per_page=100"
+
+          request = urllib.request.Request(
+              url,
+              headers={
+                  "Accept": "application/vnd.github+json",
+                  "User-Agent": "Calc-Pro-Analytics"
+              }
+          )
+
+          with urllib.request.urlopen(request) as response:
+              releases = json.loads(response.read())
+
+          total = sum(
+              asset["download_count"]
+              for release in releases
+              for asset in release["assets"]
+          )
+
+          today = datetime.now(timezone.utc).date().isoformat()
+          path = "stats/downloads.csv"
+
+          os.makedirs("stats", exist_ok=True)
+
+          rows = []
+          if os.path.exists(path):
+              with open(path, newline="") as file:
+                  rows = list(csv.DictReader(file))
+
+          rows = [row for row in rows if row["date"] != today]
+          rows.append({
+              "date": today,
+              "total_downloads": total
+          })
+
+          rows.sort(key=lambda row: row["date"])
+
+          with open(path, "w", newline="") as file:
+              writer = csv.DictWriter(
+                  file,
+                  fieldnames=["date", "total_downloads"]
+              )
+              writer.writeheader()
+              writer.writerows(rows)
+
+          print("Date:", today)
+          print("Total downloads:", total)
+          PY
+
+      - name: Save statistics to GitHub
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stats/downloads.csv
+          git diff --cached --quiet || (
+            git commit -m "Update daily download statistics"
+            git push
+          )
